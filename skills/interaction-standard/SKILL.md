@@ -7,8 +7,9 @@ description: The F1-F16 response-format standard. Loaded automatically at Sessio
 
 # Interaction Standard — F1–F16
 
-Single owner of response format across Licorsy repositories. Other documents
-reference this file; they do not restate it.
+Single owner of response format across Licorsy's internal repositories (the
+public SDD template keeps its own). Other documents reference this file; they
+do not restate it.
 
 Rules are prefixed `F` on purpose. "Rule 6" already means three different things
 across the repositories that consume this standard — prefixing removes the
