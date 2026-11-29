@@ -7,7 +7,8 @@ Part of the Licorsy governance family, alongside
 [`model-governance`](https://github.com/licorsy/model-governance) (model routing),
 [`docs-governance`](https://github.com/licorsy/docs-governance) (document
 consistency) and [`git-governance`](https://github.com/licorsy/git-governance)
-(branch and merge policy). Same shape, different concern.
+(branch and merge policy). Same scaffold, different concern; see
+[Repository shape](#repository-shape) for where it is lighter.
 
 ## Why it exists
 
@@ -84,6 +85,27 @@ carries the taxonomy and the procedure, which are true anywhere; a machine's
 inventory is that machine's own business, and publishing it here would publish
 it. `scripts/inventory.sh` reads the local truth and prints it for you to keep
 wherever you keep such things.
+
+## Repository shape
+
+What this repository shares with the other governance plugins: the
+`git-governance` scaffold (`AGENTS.md`, `CLAUDE.md`, `.pre-commit-config.yaml`,
+`.github/workflows/pr-checks.yml` with the promotion guard, the docs-governance
+check and `ci-security`, `.github/dependabot.yml`, `.claude/settings.json`), a
+`.docgov.config.js`, and third-party actions pinned by commit SHA.
+
+What is lighter, on purpose:
+
+- **No `staging`.** Work merges into `develop`; `main` receives promotions from
+  `develop` directly, and the promotion guard accepts nothing else. A
+  plugin with one maintainer and a manifest check gains little from a second
+  pre-release hop.
+- **No floating `v1` tag and no `release-integrity`.** Consumers install the
+  plugin from its marketplace by name, not through a `@v1` reference, so there
+  is no tag contract to keep in step with `main`. `vX.Y.Z` tags still mark
+  releases.
+- **`plugin-load-check.yml`** validates the manifests and the plugin's own
+  content on every push and pull request.
 
 ## License
 
