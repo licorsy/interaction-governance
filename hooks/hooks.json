@@ -8,7 +8,7 @@
             "type": "command",
             "command": "node",
             "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/always-on.mjs"],
-            "timeout": 5,
+            "timeout": 30,
             "statusMessage": "Loading interaction standard (F1-F16)..."
           }
         ]
